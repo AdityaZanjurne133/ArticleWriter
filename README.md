@@ -56,7 +56,7 @@ flowchart TD
 
 ### Prerequisites
 
-- Python 3.10+
+- Python 3.12+
 - [uv](https://docs.astral.sh/uv/) package manager (recommended)
 - API keys for the LLM providers and web search service.
 
