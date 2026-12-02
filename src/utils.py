@@ -1,12 +1,18 @@
 from datetime import datetime, timezone
 import json
 import re
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+BASE_PROJECT_PATH = os.getenv("BASE_PROJECT_PATH")
 
 # Extract text from the response and return text only.
 def get_google_llm_response_content(response):
     return response.content[0]["text"]
 
-logs_file_path = "/Users/aditya/Studies/AI/Projects/Research_Assistant/logs/llm_usage.jsonl"
+logs_file_path = os.path.join(BASE_PROJECT_PATH, "logs/llm_usage.jsonl")
 # open(logs_file_path, "w").close()
 
 def extract_llm_metadata(response):

@@ -85,6 +85,7 @@ Create a `.env` file in the project root:
 TAVILY_API_KEY=your_tavily_api_key
 GROQ_API_KEY=your_groq_api_key
 GOOGLE_API_KEY=your_google_api_key
+BASE_PROJECT_PATH=your_base_project_path(including ArticleWriter folder)
 ```
 
 ### Running the Application

@@ -3925,7 +3925,7 @@ wheels = [
 [[package]]
 name = "research-assistant"
 version = "0.1.0"
-source = { editable = "." }
+source = { virtual = "." }
 dependencies = [
     { name = "aiohttp" },
     { name = "cryptography" },
@@ -3944,6 +3944,7 @@ dependencies = [
     { name = "langsmith" },
     { name = "notebook" },
     { name = "pygments" },
+    { name = "python-dotenv" },
     { name = "streamlit" },
     { name = "trustcall" },
     { name = "wikipedia" },
@@ -3970,6 +3971,7 @@ requires-dist = [
     { name = "langsmith", specifier = ">=0.7.31" },
     { name = "notebook", specifier = ">=7.6.5" },
     { name = "pygments", specifier = ">=2.20.0" },
+    { name = "python-dotenv", specifier = ">=1.2.4" },
     { name = "streamlit", specifier = ">=1.67.0" },
     { name = "trustcall", specifier = ">=0.0.39" },
     { name = "wikipedia", specifier = ">=1.4.0" },
