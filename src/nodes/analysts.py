@@ -43,7 +43,8 @@ def human_analyst_feedback(state: GenerateAnalystsState):
         print(f"Description: {a.description}")
         print("-" * 50)
     
-    human_feedback = input("Enter any modifications you want in the analysts' personas else just press enter to skip: ")
+    human_feedback = ""
+    # human_feedback = input("Enter any modifications you want in the analysts' personas else just press enter to skip: ")
 
     if len(human_feedback) == 0:
         human_feedback = None

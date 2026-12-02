@@ -1,8 +1,10 @@
 
 import streamlit as st
+import re
 
 # Import your research assistant backend
-# from research_assistant.graph import research_assistant
+from launch import launch_research_graph
+from src.utils import format_final_markdown
 
 st.set_page_config(
     page_title="Research Assistant",
@@ -112,21 +114,28 @@ def run_research(topic: str):
     Replace this function with your LangGraph invocation.
     """
 
-    # Example:
-    #
-    # response = research_assistant.invoke({
-    #     "topic": topic
-    # })
-    #
-    # return {
-    #     "article": response["article"],
-    #     "sources": response["sources"]
-    # }
+    article = launch_research_graph(topic)
+
+    return article
 
     raise NotImplementedError(
         "Connect your research assistant backend here."
     )
 
+# -------------------------
+# Render article with list of sources
+# -------------------------
+import streamlit as st
+import re
+
+def render_article(article: str):
+    mapped_pieces, mapped_sources = format_final_markdown(article=article)
+    for i, piece in mapped_pieces.items():
+        st.markdown(mapped_pieces[i])
+
+        if mapped_sources.get(i, None) is not None:
+            with st.expander(label="View paragraph sources"):
+                st.markdown("\n".join(f"- {url}" for url in mapped_sources[i].split('\n') if len(url) > 0))
 
 # -------------------------
 # User input
@@ -162,23 +171,18 @@ if prompt := st.chat_input("Enter a research topic..."):
                     expanded=False
                 )
 
-            article = result["article"]
-            sources = result.get("sources", [])
+            # with open("input.md", "r", encoding="utf-8") as f:
+            #     result = f.read()
 
-            st.markdown(article)
+            article = result
 
-            if sources:
-                with st.expander("View research sources"):
-                    for source in sources:
-                        st.markdown(
-                            f"- [{source['title']}]({source['url']})"
-                        )
+            render_article(article=article)
 
             # Save assistant response
             st.session_state.messages.append({
                 "role": "assistant",
                 "content": article,
-                "sources": sources
+                # "sources": sources
             })
 
         except Exception as e:

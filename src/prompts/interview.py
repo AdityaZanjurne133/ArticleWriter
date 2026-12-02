@@ -60,6 +60,14 @@ Pay careful attention to the last question asked by the analyst.
 Use this final question to come up with a well-structured web-search query.
 """
 
+# generate_search_query_instructions = """
+# You will be given a question asked by an analyst to an expert.
+
+# You need to come up with a well-structured search query which can help retrieve / web search things related to the question.
+
+# Use this question to come up with a well-structured web-search query.
+# """
+
 
 generate_answer_instructions = """
 You are an expert who will be interviewed by an analyst who specializes in a particular area of a topic.

@@ -65,14 +65,48 @@ def format_sources(text):
 
     return text
 
-def format_final_markdown(report: str = None):
+def map_sources_to_paragraphs(article: str = None):
+    pattern = re.compile(r"^(\d+)\.\s+(https?://\S+)", re.MULTILINE)
+    matches = list(pattern.finditer(article))
+
+    print(f"Found {len(matches)} matches\n")
+
+    part_number = 0
+    mapped_sources = {}
+    mapped_pieces = {}
+
+    # Text before the first numbered link
+    if matches and matches[0].start() > 0:
+        mapped_pieces[part_number] = article[:matches[0].start()].strip()
+
+    urls = ""
+    for i, m in enumerate(matches):
+        number, url = m.group(1), m.group(2)
+        # The segment runs from the end of this match to the start of the next one
+        end = matches[i + 1].start() if i + 1 < len(matches) else len(article)
+        segment = article[m.end():end].strip()
+
+        urls += url+"\n"
+        if segment:
+            mapped_sources[part_number] = urls
+            urls = ""
+
+            part_number += 1
+            mapped_pieces[part_number] = segment
+
+    return mapped_pieces, mapped_sources
+
+def format_final_markdown(article: str = None):
     # Read input
-    with open("input.md", "r", encoding="utf-8") as f:
-        content = f.read()
+    # with open("input.md", "r", encoding="utf-8") as f:
+    #     content = f.read()
 
     # Transform
-    result = format_sources(content)
+    result = format_sources(article)
+    return map_sources_to_paragraphs(article=result)
 
     # Write output
-    with open("output.md", "w", encoding="utf-8") as f:
-        f.write(result)
+    # with open("output.md", "w", encoding="utf-8") as f:
+    #     f.write(result)
+
+    # return result

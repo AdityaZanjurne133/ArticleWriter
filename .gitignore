@@ -12,6 +12,9 @@ wheels/
 # Logging
 logs/*
 
+# Code files to ignore
+test.py
+
 .env
 
 # Random files

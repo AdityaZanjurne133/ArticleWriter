@@ -1,5 +1,7 @@
 from langgraph.graph import StateGraph, START, END
 # from IPython.display import Image, display
+from langgraph.types import RetryPolicy
+from groq import RateLimitError
 
 from src.schemas.research import ResearchGraphState
 from src.graphs.analysts import create_analysts_graph
@@ -15,7 +17,18 @@ builder = StateGraph(ResearchGraphState)
 # builder.add_node("human_feedback", human_analyst_feedback)
 builder.add_node("create_analysts", create_analysts_graph)
 builder.add_node("interview_graph", interview_graph)
-builder.add_node("write_report", write_report)
+builder.add_node(
+    "write_report", 
+    write_report,
+    retry_policy=RetryPolicy(
+        initial_interval=5,
+        backoff_factor=2,
+        max_interval=60,
+        max_attempts=5,
+        jitter=True,
+        retry_on=(RateLimitError,)
+    )
+)
 builder.add_node("write_introduction", write_introduction)
 builder.add_node("write_conclusion", write_conclusion)
 builder.add_node("finalize_report", finalize_report)
