@@ -174,16 +174,24 @@ if prompt := st.chat_input("Enter a research topic..."):
             # with open("input.md", "r", encoding="utf-8") as f:
             #     result = f.read()
 
-            article = result
+            if result is None:
+                error_message = "Something went wrong during article generation.\nPlease try after sometime."
+                st.error(error_message)
+                st.session_state.messages.append({
+                    "role": "assistant",
+                    "content": error_message
+                })
+            else:
+                article = result
 
-            render_article(article=article)
+                render_article(article=article)
 
-            # Save assistant response
-            st.session_state.messages.append({
-                "role": "assistant",
-                "content": article,
-                # "sources": sources
-            })
+                # Save assistant response
+                st.session_state.messages.append({
+                    "role": "assistant",
+                    "content": article,
+                    # "sources": sources
+                })
 
         except Exception as e:
 

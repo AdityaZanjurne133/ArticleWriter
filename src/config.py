@@ -5,6 +5,9 @@ from dotenv import load_dotenv
 from langchain_groq import ChatGroq
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langgraph.checkpoint.memory import MemorySaver
+from langgraph.types import RetryPolicy
+from groq import RateLimitError
+from langchain_google_genai.chat_models import GoogleAPIError
 
 # Load environment variables
 load_dotenv()
@@ -23,10 +26,24 @@ llm_120b = ChatGroq(
     model="openai/gpt-oss-120b"
 )
 
-llm_google = ChatGoogleGenerativeAI(
-    model="gemini-3.1-flash-lite",
-    temperature=0
+# llm_google = ChatGoogleGenerativeAI(
+#     model="gemini-3.1-flash-lite",
+#     temperature=0
+# )
+
+llm_google = ChatGroq(
+    model="openai/gpt-oss-20b"
 )
 
 # Initialize memory
 memory = MemorySaver()
+
+# Define the retry policy
+retry_with_backoff = RetryPolicy(
+    initial_interval=5,
+    backoff_factor=2,
+    max_interval=60,
+    max_attempts=5,
+    jitter=True,
+    retry_on=(RateLimitError, GoogleAPIError)
+)

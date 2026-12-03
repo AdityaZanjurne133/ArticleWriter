@@ -8,6 +8,9 @@ load_dotenv()
 
 BASE_PROJECT_PATH = os.getenv("BASE_PROJECT_PATH")
 
+class ValidationError(Exception):
+    pass
+
 # Extract text from the response and return text only.
 def get_google_llm_response_content(response):
     return response.content[0]["text"]
@@ -58,7 +61,7 @@ def format_sources(text):
     def replace_number(match):
         nonlocal counter
         counter += 1
-        print(match.group(1))
+        # print(match.group(1))
         return f"{counter}. {match.group(1)}"
 
     # Match source links on separate lines
@@ -75,7 +78,7 @@ def map_sources_to_paragraphs(article: str = None):
     pattern = re.compile(r"^(\d+)\.\s+(https?://\S+)", re.MULTILINE)
     matches = list(pattern.finditer(article))
 
-    print(f"Found {len(matches)} matches\n")
+    # print(f"Found {len(matches)} matches\n")
 
     part_number = 0
     mapped_sources = {}

@@ -48,25 +48,25 @@ or the closing statement when the interview is complete.
 """
 
 
-generate_search_query_instructions = """
-You will be given a conversation between an analyst and an expert.
-
-You need to come up with a well-structured search query which can help retrieve / web search things related to the conversation.
-
-First, go through the entire conversation till now.
-
-Pay careful attention to the last question asked by the analyst.
-
-Use this final question to come up with a well-structured web-search query.
-"""
-
 # generate_search_query_instructions = """
-# You will be given a question asked by an analyst to an expert.
+# You will be given a conversation between an analyst and an expert.
 
-# You need to come up with a well-structured search query which can help retrieve / web search things related to the question.
+# You need to come up with a well-structured search query which can help retrieve / web search things related to the conversation.
 
-# Use this question to come up with a well-structured web-search query.
+# First, go through the entire conversation till now.
+
+# Pay careful attention to the last question asked by the analyst.
+
+# Use this final question to come up with a well-structured web-search query.
 # """
+
+generate_search_query_instructions = """
+You will be given a question asked by an analyst to an expert.
+
+You need to come up with a well-structured search query which can help retrieve / web search things related to the question.
+
+Use this question to come up with a well-structured web-search query.
+"""
 
 
 generate_answer_instructions = """
@@ -108,8 +108,17 @@ Use the following formatting rules for the Sources section:
 - If a source does not provide a URL, do not create one.
 """
 
+absent_citation_feedback_prompt = """
+No citations present in the previous answer. 
 
-section_writer_instructions = """You are an expert technical writer. 
+Please give answers based on the context provided and mention the list of sources as citations after the answer.
+
+For example:
+[2] https://example.com/article
+"""
+
+section_writer_instructions = """
+You are an expert technical writer. 
             
 Your task is to create a short, easily digestible section of a report based on a set of source documents.
 
@@ -158,4 +167,5 @@ There should be no redundant sources. It should simply be:
 8. Final review:
 - Ensure the report follows the required structure
 - Include no preamble before the title of the report
-- Check that all guidelines have been followed"""
+- Check that all guidelines have been followed
+"""

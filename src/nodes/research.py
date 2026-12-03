@@ -9,6 +9,7 @@ from src.utils import log_llm_usage, get_google_llm_response_content
 
 def initiate_parallel_interviews(state: ResearchGraphState):
     """Function which will trigger parallel interviews"""
+    print("\n[FUNCTION]: initiate_parallel_interviews\n")
 
     if state["human_analyst_feedback"]:
         return "create_analysts"
@@ -30,6 +31,8 @@ def initiate_parallel_interviews(state: ResearchGraphState):
 
 def write_report(state: ResearchGraphState):
     """Node to combine all of the sections and write the final report's body."""
+    print("\n[NODE]: write_report\n")
+
     topic = state['topic']
     sections = state['sections']
 
@@ -49,6 +52,7 @@ def write_report(state: ResearchGraphState):
 
 def write_introduction(state: ResearchGraphState):
     """Node to write the introduction for the final report"""
+    print("\n[NODE]: write_introduction\n")
 
     topic = state["topic"]
     sections = state["sections"]
@@ -59,10 +63,12 @@ def write_introduction(state: ResearchGraphState):
 
     response = llm_google.invoke(input=[SystemMessage(content=sys_msg)] + [HumanMessage(content="Write the introduction")])
 
-    return {"introduction": get_google_llm_response_content(response)}
+    # return {"introduction": get_google_llm_response_content(response)}
+    return {"introduction": response.content}
 
 def write_conclusion(state: ResearchGraphState):
     """Node to write the conclusion for the final report"""
+    print("\n[NODE]: write_conclusion\n")
 
     topic = state["topic"]
     sections = state["sections"]
@@ -73,10 +79,12 @@ def write_conclusion(state: ResearchGraphState):
 
     response = llm_google.invoke(input=[SystemMessage(content=sys_msg)] + [HumanMessage(content="Write the conclusion")])
 
-    return {"conclusion": get_google_llm_response_content(response)}
+    # return {"conclusion": get_google_llm_response_content(response)}
+    return {"conclusion": response.content}
 
 def finalize_report(state: ResearchGraphState):
     """Node to combine all elements to write the final report."""
+    print("\n[NODE]: finalize_report\n")
 
     content = state["content"]
     if content.startswith("## Insights"):
@@ -84,13 +92,13 @@ def finalize_report(state: ResearchGraphState):
     
     sources = None
 
-    if "\n## Sources" in content:
-        content, sources = content.split("\n## Sources", 1)
-        sources = sources.lstrip(": \n")
+    # if "\n## Sources" in content:
+    #     content, sources = content.split("\n## Sources", 1)
+    #     sources = sources.lstrip(": \n")
 
     final_report = state["introduction"] + "\n\n" + content + "\n\n" + state["conclusion"]
 
-    if sources is not None:
-        final_report += "\n## Sources\n" + sources
+    # if sources is not None:
+    #     final_report += "\n## Sources\n" + sources
 
     return {"final_report": final_report}

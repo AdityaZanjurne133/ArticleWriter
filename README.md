@@ -112,6 +112,19 @@ Alternatively, you can run the application directly using `uv run`, without expl
 4. Retrieved information is processed and synthesized using LLMs.
 5. An article is generated with citations referencing the sources used during research.
 
+## Future Improvements
+
+- [ ] Improve source relevance and retrieval quality.
+- [ ] Introduce source credibility and reliability assessment.
+- [ ] Improve citation accuracy and claim-to-source attribution.
+- [ ] Support different article formats, lengths, and writing styles.
+- [ ] Enable article export in Markdown and PDF formats.
+- [ ] Introduce iterative research to identify and fill information gaps.
+
+## License
+
+This project is currently available under the terms specified in the repository's license file.
+
 ---
 
 **Author:** [Aditya Zanjurne](https://github.com/AdityaZanjurne133)
